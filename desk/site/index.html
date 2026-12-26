@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no, url=no">
+<meta name="theme-color" content="#1d1e20">
+<title>PUNCHCARD</title>
+<link id="icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMmIyZDJmIi8+CjxyZWN0IHg9IjU2IiB5PSI0OCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4NCIgcng9IjgiIGZpbGw9IiMxZDJhMWYiLz4KPHJlY3QgeD0iNzIiIHk9IjY0IiB3aWR0aD0iMzY4IiBoZWlnaHQ9IjUyIiByeD0iNCIgZmlsbD0iIzI2MzgyYSIvPgo8ZyBmaWxsPSIjN2ZkMThhIj4KPHJlY3QgeD0iOTIiIHk9IjgyIiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIi8+CjxyZWN0IHg9IjEyNCIgeT0iODIiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiLz4KPHJlY3QgeD0iMTU2IiB5PSI4MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMiIvPgo8cmVjdCB4PSIxODgiIHk9IjgyIiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIi8+CjwvZz4KPHJlY3QgeD0iNTYiIHk9IjE0NiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4IiBmaWxsPSIjZWY3MTEwIi8+CjxnPgo8cmVjdCB4PSI2NCIgeT0iMTgyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjE0MCIgcng9IjE0IiBmaWxsPSIjMmY3YTNhIi8+CjxyZWN0IHg9IjY0IiB5PSIxNzIiIHdpZHRoPSIxODQiIGhlaWdodD0iMTQwIiByeD0iMTQiIGZpbGw9IiM0ZWNiNjEiLz4KPHJlY3QgeD0iMjY0IiB5PSIxODIiIHdpZHRoPSIxODQiIGhlaWdodD0iMTQwIiByeD0iMTQiIGZpbGw9IiNiMDRmMDgiLz4KPHJlY3QgeD0iMjY0IiB5PSIxNzIiIHdpZHRoPSIxODQiIGhlaWdodD0iMTQwIiByeD0iMTQiIGZpbGw9IiNlZjcxMTAiLz4KPHJlY3QgeD0iNjQiIHk9IjM2MiIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIxMTAiIHJ4PSIxNCIgZmlsbD0iI2MyOWYwOCIvPgo8cmVjdCB4PSI2NCIgeT0iMzUyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjExMCIgcng9IjE0IiBmaWxsPSIjZmZiNzAzIi8+CjxyZWN0IHg9IjI2NCIgeT0iMzYyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjExMCIgcng9IjE0IiBmaWxsPSIjMjQ1ZmE4Ii8+CjxyZWN0IHg9IjI2NCIgeT0iMzUyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjExMCIgcng9IjE0IiBmaWxsPSIjM2E4YmVhIi8+CjwvZz4KPC9zdmc+Cg==">
+<style>
+:root {
+  --body:#1d1e20; --case:#33363a; --case-edge:#232527; --well:#282a2d;
+  --lcd:#223025; --lcd-ink:#8fe09a; --ink:#e8e6df; --mute:#a3a39c;
+  --fn:#d9d4c5; --fn-ink:#2a2a28; --fn-lip:#8f8a7c; --stripe:#ef7110;
+  --panel:#e9e5d8; --panel-ink:#222220; --line:#c9c4b4; --bad:#c8322b;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; }
+body { background:var(--body); color:var(--ink); font:16px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  -webkit-tap-highlight-color:transparent; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button, input, textarea { font:inherit; color:inherit; }
+button { cursor:pointer; }
+[hidden] { display:none !important; }
+
+/* the calculator case */
+.calc { max-width:60rem; margin:1rem auto 2rem; padding:1rem 1rem 1.4rem; background:var(--case);
+  border:2px solid var(--case-edge); border-radius:14px; box-shadow:0 6px 0 #141516, inset 0 1px 0 #4a4d51; }
+.top { display:flex; align-items:center; gap:.6rem; }
+.plate { flex:1; min-width:0; display:flex; align-items:center; gap:.6rem; background:var(--lcd); color:var(--lcd-ink);
+  border:3px solid #1a1b1d; border-radius:6px; padding:.45rem .7rem; box-shadow:inset 0 2px 4px rgba(0,0,0,.6); }
+.plate img { width:1.7rem; height:1.7rem; border-radius:3px; flex:none; }
+.plate b { font-size:1.15rem; letter-spacing:.22em; font-weight:700; white-space:nowrap; overflow:hidden; }
+.stripes { display:flex; height:6px; margin:.7rem 0 0; }
+.stripes i { flex:1; }
+.stripes i:nth-child(1) { background:#8ecae6; } .stripes i:nth-child(2) { background:#219ebc; }
+.stripes i:nth-child(3) { background:#ffb703; } .stripes i:nth-child(4) { background:var(--stripe); }
+.stripes i:nth-child(5) { background:#e23030; }
+
+/* function keys: small, putty-colored, clearly not punch buttons */
+.fn { border:0; border-radius:4px; background:var(--fn); color:var(--fn-ink); font-size:.78rem; font-weight:700;
+  letter-spacing:.08em; padding:.35rem .65rem; min-height:2.2rem; box-shadow:0 3px 0 var(--fn-lip); text-transform:uppercase; }
+.fn:active { transform:translateY(2px); box-shadow:0 1px 0 var(--fn-lip); }
+.fn.dark { background:#4a4d51; color:#eee; box-shadow:0 3px 0 #26282a; }
+.fn:disabled { opacity:.4; cursor:default; transform:none; }
+.fn.on { background:var(--stripe); color:#fff; box-shadow:0 3px 0 #9a4a05; }
+
+#msg { margin:.7rem 0 0; padding:.45rem .7rem; border-radius:4px; background:#5a1d1a; color:#ffd9d6; border:1px solid #e23030; font-size:.9rem; }
+
+/* punch button grid: 3 across on a phone, more on a wider screen */
+.well { margin-top:.8rem; padding:.8rem; background:var(--well); border-radius:8px; box-shadow:inset 0 2px 5px rgba(0,0,0,.45); }
+#grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:.8rem; }
+@media (min-width:40rem) { #grid { grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:1rem; } }
+.key { --c:#7c7c7c; --lip:#4a4a4a; --ink:#fff; border:0; border-radius:6px; min-height:4.6rem; padding:.4rem .3rem;
+  background:var(--c); color:var(--ink); box-shadow:0 4px 0 var(--lip), 0 5px 6px rgba(0,0,0,.35);
+  font-weight:700; font-size:1.05rem; line-height:1.15; text-align:center; overflow-wrap:anywhere;
+  transition:filter .12s, opacity .12s, transform .06s; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+.key:active:not(.saving) { transform:translateY(3px); box-shadow:0 1px 0 var(--lip); }
+/* muted until the ship says the line is saved */
+.key.saving { filter:grayscale(.85) brightness(.62); transform:translateY(3px); box-shadow:0 1px 0 var(--lip); cursor:progress; }
+.key.failed { outline:3px solid #ff4b3e; outline-offset:2px; }
+.key .lbl { pointer-events:none; }
+/* emoji-only names: use a font that draws emoji at full size */
+.key .lbl.emo, .name.emo { font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', sans-serif; }
+.key .lbl.emo { font-size:1.6rem; }
+.name.emo { font-size:1.3rem; }
+.empty { color:var(--mute); text-align:center; padding:1.5rem .5rem; margin:0; }
+
+/* panels: edit and about, on a light calculator-label background */
+.panel { margin-top:.8rem; background:var(--panel); color:var(--panel-ink); border-radius:8px; padding:.8rem; }
+.panel h2 { font-size:1.05rem; margin:0; letter-spacing:.12em; }
+.bar { display:flex; align-items:center; gap:.5rem; margin-bottom:.6rem; }
+.bar h2 { flex:1; }
+.tabs { display:flex; gap:.5rem; margin:.3rem 0 .7rem; }
+.tabs .fn { flex:1; min-height:2.4rem; }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0; }
+.hint { color:#5d5b54; font-size:.82rem; margin:.3rem 0; }
+.pmsg { margin:.4rem 0; font-size:.88rem; color:#2d6a33; min-height:1.2em; }
+.pmsg.err { color:var(--bad); font-weight:700; }
+
+ul { list-style:none; margin:0; padding:0; }
+.bl { display:flex; align-items:center; gap:.5rem; padding:.4rem 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.sw { width:2.2rem; height:1.8rem; border-radius:4px; flex:none; box-shadow:0 3px 0 rgba(0,0,0,.3); border:1px solid rgba(0,0,0,.15); }
+.bl .name { flex:1; min-width:5rem; font-weight:700; overflow-wrap:anywhere; }
+.bl .fn { padding:.3rem .5rem; min-height:2rem; }
+
+form.bf { margin:.7rem 0 .2rem; padding:.7rem; border:2px dashed #a9a492; border-radius:6px; }
+form.bf h3 { margin:0 0 .4rem; font-size:.95rem; letter-spacing:.08em; }
+label.lab { display:block; font-size:.82rem; margin:.3rem 0 .2rem; }
+input[type=text], textarea { background:#fff; color:#111; border:2px solid #9d988a; border-radius:4px; padding:.45rem .55rem; width:100%; }
+.namein { display:flex; align-items:center; gap:.5rem; }
+.namein input { flex:1; font-weight:700; font-size:1.1rem; }
+.count { font-size:.85rem; color:#5d5b54; white-space:nowrap; }
+.picker { display:grid; grid-template-columns:repeat(6, 1fr); gap:.45rem; margin:.2rem 0 .5rem; }
+@media (min-width:40rem) { .picker { grid-template-columns:repeat(9, 1fr); } }
+.picker button { border:2px solid rgba(0,0,0,.2); border-radius:5px; height:2.4rem; box-shadow:0 3px 0 rgba(0,0,0,.3); padding:0; font-weight:700; }
+.picker button[aria-pressed=true] { outline:3px solid #111; outline-offset:2px; }
+.picker button[aria-pressed=true]::after { content:"\2713"; }
+
+.log { margin:.3rem 0; border:1px solid var(--line); border-radius:5px; background:#fbfaf5; max-height:60vh; overflow:auto; }
+.log li { display:flex; align-items:flex-start; gap:.55rem; padding:.4rem .5rem; border-bottom:1px solid #e3dfd2; }
+.log li:last-child { border-bottom:0; }
+.log li.sel { background:#fdeed6; }
+.log input[type=checkbox] { width:1.35rem; height:1.35rem; margin:.1rem 0 0; flex:none; accent-color:#e2630a; cursor:pointer; }
+.log .lt { flex:1; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; }
+.log .ln { color:#8a877d; font-size:.78rem; flex:none; padding-top:.15rem; }
+.log .edit { flex:1; display:flex; flex-wrap:wrap; gap:.4rem; }
+.log .edit input { flex:1 1 14rem; font-size:.9rem; }
+.selrow { font-size:.85rem; color:#5d5b54; }
+.danger { background:#e23030 !important; color:#fff !important; box-shadow:0 3px 0 #8c1a1a !important; }
+.confirm { margin:.5rem 0; padding:.6rem; border:2px solid #e23030; border-radius:5px; background:#fdeceb; }
+
+#about h2 { margin:.8rem 0 .2rem; font-size:.95rem; }
+#about p, #about pre { margin:.45rem 0; }
+#about pre { white-space:pre-wrap; font-size:.78rem; color:#444; }
+#about details summary { cursor:pointer; }
+</style>
+</head>
+<body>
+<main class="calc">
+  <div class="top">
+    <div class="plate"><img id="logo" alt=""><b>PUNCHCARD</b></div>
+    <button class="fn" id="aboutBtn" type="button">About</button>
+    <button class="fn" id="editBtn" type="button">Edit</button>
+  </div>
+  <div class="stripes"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="msg" role="alert" hidden></div>
+
+  <section id="mainView" class="well">
+    <div id="grid"></div>
+    <p class="empty" id="noButtons" hidden>No buttons yet. Press Edit to add one.</p>
+  </section>
+
+  <section id="editView" class="panel" hidden>
+    <div class="bar"><h2>EDIT</h2><button class="fn dark" id="doneBtn" type="button">Done</button></div>
+    <div class="tabs">
+      <button class="fn" id="tabButtons" type="button">Buttons</button>
+      <button class="fn" id="tabLog" type="button">Log</button>
+    </div>
+    <div class="pmsg" id="pmsg"></div>
+
+    <div id="buttonsTab">
+      <p class="hint">Changing or deleting a button only affects future entries. Past entries in punchcard.txt stay as they are.</p>
+      <ul id="blist"></ul>
+      <div class="row"><button class="fn" id="addBtn" type="button">+ Add button</button></div>
+      <form class="bf" id="bform" hidden>
+        <h3 id="bformTitle">NEW BUTTON</h3>
+        <label class="lab" for="bname">Name (up to 8 characters; an emoji counts as 1)</label>
+        <div class="namein">
+          <input id="bname" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" enterkeyhint="done">
+          <span class="count" id="bcount">0 / 8</span>
+        </div>
+        <label class="lab">Color</label>
+        <div class="picker" id="picker"></div>
+        <div class="row">
+          <button class="fn dark" id="bsave" type="submit">Save</button>
+          <button class="fn" id="bcancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="logTab" hidden>
+      <p class="hint">punchcard.txt, newest entry first. Check entries, then Change (one entry) or Delete (one or more).</p>
+      <div class="row">
+        <button class="fn" id="selAll" type="button">Select all</button>
+        <button class="fn" id="selNone" type="button">Clear selection</button>
+        <span class="selrow" id="selCount"></span>
+      </div>
+      <ul class="log" id="log"></ul>
+      <p class="hint" id="logEmpty" hidden>The log file is empty.</p>
+      <div class="row">
+        <button class="fn dark" id="changeBtn" type="button" disabled>Change</button>
+        <button class="fn dark" id="delBtn" type="button" disabled>Delete</button>
+        <button class="fn" id="exportBtn" type="button">Export</button>
+        <button class="fn" id="delFileBtn" type="button">Delete file</button>
+      </div>
+      <div class="confirm" id="confirmDel" hidden>
+        <p style="margin:0 0 .5rem">Delete the whole log file, punchcard.txt? All entries will be lost. Export it first if you want to keep a copy.</p>
+        <div class="row" style="margin:0">
+          <button class="fn danger" id="confirmYes" type="button">Yes, delete the file</button>
+          <button class="fn" id="confirmNo" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="panel" hidden>
+    <div class="bar"><h2>ABOUT</h2><button class="fn dark" id="aboutClose" type="button">Close</button></div>
+    <p>PUNCHCARD <span id="ver"></span> (<span id="verDate"></span>). A grid of buttons that keeps a plain text log, punchcard.txt, on your ship.</p>
+    <p>Press a button to add a line with the date, time and button name to your text file. While the line is being saved the button is muted; when it returns to its normal color, the line is saved. If it could not be saved, a message says so.</p>
+    <p>Use Edit to add, change, reorder or remove buttons, and to change, delete, export or delete entries in your log file. Changing a button only affects future entries.</p>
+    <p>Prompts by ~mogtus-sanlux, code by Grok Bot.</p>
+    <h2>Public Domain</h2>
+    <p>To the extent possible under law, the author has dedicated all copyright and related rights in PUNCHCARD to the public domain worldwide, under the CC0 1.0 Universal dedication. Anyone may copy, change and share it, without asking, including for commercial use.</p>
+    <p>No warranty. PUNCHCARD is provided "as is", without warranty of any kind, express or implied.</p>
+    <details>
+      <summary>Other software included</summary>
+      <p>The ship side uses standard Urbit files, unchanged: default-agent, dbug, server, skeleton and the marks bill, hoon, html, kelvin, mime, noun, txt and txt-diff (from urbit/urbit, release 408k-2), and docket and the docket-0 mark (from tloncorp/landscape; they began in urbit/urbit). They are under the MIT License, which lets them be included as long as this notice is kept:</p>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2015 Urbit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      <p>The page uses no other software, fonts or pictures from anywhere else.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+const VERSION = '0.2.0', DATE = '2026-12-26';  // keep in sync with desk.docket-0 and README.md
+const URL_TXT = '/apps/punchcard/punchcard.txt', URL_SET = '/apps/punchcard/settings', URL_PUNCH = '/apps/punchcard/punch';
+const $ = id => document.getElementById(id);
+const PALETTE = ['#8ecae6','#219ebc','#023047','#ffb703','#fb8500','#97ccaa','#8bc8a1','#4ecb61','#1eb629',
+  '#7c7c7c','#ffffff','#3a8bea','#034385','#036757','#f0cf16','#ef7110','#e23030','#1d4d9c'];
+const STARTERS = [{ name: 'TIME IN', color: '#4ecb61' }, { name: 'TIME OUT', color: '#ef7110' }, { name: '\u2615', color: '#ffb703' }];
+const MAXLEN = 8, MUTE_MIN = 180, COOLDOWN = 2000;   // a pressed button stays muted at least 2 seconds
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let buttons = [];          // [{name, color}] in grid order
+let settingsRaw = {};      // other keys in the saved settings, kept as they are
+let logText = '';          // punchcard.txt exactly as last read
+let selected = new Set();  // line indexes (in the file) checked in the Log tab
+let editingLine = -1;      // line index being changed
+let formFor = -2;          // -2 closed, -1 new button, >=0 index being edited
+let formColor = PALETTE[0];
+
+// ---------- characters: an emoji counts as one ----------
+const seg = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+function glyphs(s) { return seg ? [...seg.segment(s)].map(x => x.segment) : Array.from(s); }
+function glen(s) { return glyphs(s).length; }
+function clip(s, n) { return glyphs(s).slice(0, n).join(''); }
+
+// ---------- colors ----------
+function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function lum(hex) {
+  const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const [r, g, b] = rgb(hex); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+const emoOnly = s => !/[A-Za-z0-9]/.test(s) && /[^\x00-\x7f]/.test(s);
+const inkOn = hex => lum(hex) > 0.2 ? '#111111' : '#ffffff';
+function lipOf(hex) { return '#' + rgb(hex).map(c => Math.round(c * 0.6).toString(16).padStart(2, '0')).join(''); }
+function paint(el, hex) {
+  el.style.setProperty('--c', hex); el.style.setProperty('--lip', lipOf(hex)); el.style.setProperty('--ink', inkOn(hex));
+  el.style.background = hex; el.style.color = inkOn(hex);
+}
+
+// ---------- messages ----------
+function msg(t) { $('msg').textContent = t || ''; $('msg').hidden = !t; }
+function pmsg(t, err) { $('pmsg').textContent = t || ''; $('pmsg').className = 'pmsg' + (err ? ' err' : ''); }
+
+// ---------- the ship ----------
+async function getText(url) {
+  const r = await fetch(url, { cache: 'no-store' });
+  if (r.redirected) { location.reload(); throw new Error('please log in'); }
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r;
+}
+async function loadButtons() {
+  try {
+    const s = await (await getText(URL_SET)).json();
+    settingsRaw = (s && typeof s === 'object' && !Array.isArray(s)) ? s : {};
+    if (Array.isArray(settingsRaw.buttons)) {
+      buttons = settingsRaw.buttons
+        .filter(b => b && typeof b.name === 'string')
+        .map(b => ({ name: clip(b.name, MAXLEN), color: PALETTE.includes(String(b.color).toLowerCase()) ? String(b.color).toLowerCase() : PALETTE[9] }));
+    } else {
+      buttons = STARTERS.map(b => ({ ...b }));   // first launch: show the starter buttons
+    }
+  } catch (e) { buttons = STARTERS.map(b => ({ ...b })); msg('Could not load buttons: ' + e.message); }
+  renderGrid();
+}
+async function saveButtons() {
+  const s = { ...settingsRaw, buttons: buttons.map(b => ({ name: b.name, color: b.color })) };
+  const r = await fetch(URL_SET, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) });
+  if (r.redirected || !r.ok) throw new Error(r.redirected ? 'please log in' : 'HTTP ' + r.status);
+  settingsRaw = s;
+}
+
+// ---------- time: local ISO 8601 with offset, e.g. 2026-12-24T10:41:12-05:00 ----------
+function stamp(d = new Date()) {
+  const p = n => String(n).padStart(2, '0');
+  const off = -d.getTimezoneOffset(), a = Math.abs(off);
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' +
+    p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) +
+    (off >= 0 ? '+' : '-') + p(Math.floor(a / 60)) + ':' + p(a % 60);
+}
+
+// ---------- the grid ----------
+function renderGrid() {
+  const g = $('grid'); g.textContent = '';
+  buttons.forEach((b, i) => {
+    const k = document.createElement('button');
+    k.type = 'button'; k.className = 'key'; k.dataset.i = i; paint(k, b.color);
+    const s = document.createElement('span'); s.className = 'lbl' + (emoOnly(b.name) ? ' emo' : ''); s.textContent = b.name;
+    k.appendChild(s);
+    k.onclick = () => punch(k, b.name);
+    g.appendChild(k);
+  });
+  $('noButtons').hidden = buttons.length > 0;
+}
+async function punch(k, name) {
+  if (k.classList.contains('saving')) return;   // no double fire while saving
+  const line = stamp() + ' ' + name;
+  k.classList.add('saving'); k.classList.remove('failed');
+  k.setAttribute('aria-busy', 'true');
+  msg('');
+  const t0 = Date.now();
+  try {
+    const r = await fetch(URL_PUNCH, { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: line + '\n' });
+    if (r.redirected || !r.ok) throw new Error(r.redirected ? 'please log in' : 'HTTP ' + r.status);
+    // stay muted until 2 seconds have passed since the press (and the save is done)
+    await sleep(Math.max(0, Math.max(MUTE_MIN, COOLDOWN) - (Date.now() - t0)));
+    k.classList.remove('saving');               // back to normal = saved
+  } catch (e) {
+    k.classList.remove('saving'); k.classList.add('failed');
+    msg('NOT SAVED: "' + name + '" (' + line + ') was not saved: ' + e.message + '. Press the button again to retry.');
+  }
+  k.removeAttribute('aria-busy');
+}
+
+// ---------- views ----------
+function show(view) {
+  $('mainView').hidden = view !== 'main';
+  $('editView').hidden = view !== 'edit';
+  $('about').hidden = view !== 'about';
+  $('editBtn').textContent = view === 'edit' ? 'Done' : 'Edit';
+  msg('');
+}
+$('aboutBtn').onclick = () => show($('about').hidden ? 'about' : 'main');
+$('aboutClose').onclick = () => show('main');
+$('editBtn').onclick = () => { if ($('editView').hidden) openEdit(); else closeEdit(); };
+$('doneBtn').onclick = () => closeEdit();
+function openEdit() { show('edit'); showTab('buttons'); }
+function closeEdit() { closeForm(); show('main'); renderGrid(); }
+function showTab(t) {
+  $('buttonsTab').hidden = t !== 'buttons';
+  $('logTab').hidden = t !== 'log';
+  $('tabButtons').classList.toggle('on', t === 'buttons');
+  $('tabLog').classList.toggle('on', t === 'log');
+  pmsg('');
+  if (t === 'buttons') { closeForm(); renderButtons(); }
+  else { selected.clear(); editingLine = -1; $('confirmDel').hidden = true; loadLog(); }
+}
+$('tabButtons').onclick = () => showTab('buttons');
+$('tabLog').onclick = () => showTab('log');
+
+// ---------- Edit: Buttons ----------
+function renderButtons() {
+  const ul = $('blist'); ul.textContent = '';
+  buttons.forEach((b, i) => {
+    const li = document.createElement('li'); li.className = 'bl'; li.dataset.i = i;
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = b.color;
+    const nm = document.createElement('span'); nm.className = 'name' + (emoOnly(b.name) ? ' emo' : ''); nm.textContent = b.name;
+    li.append(sw, nm);
+    const mk = (label, act, dis) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'fn'; x.textContent = label; x.dataset.act = act; x.disabled = !!dis; x.setAttribute('aria-label', label + ' ' + b.name); return x; };
+    li.append(mk('\u2191', 'up', i === 0), mk('\u2193', 'down', i === buttons.length - 1), mk('Edit', 'edit'), mk('Delete', 'delete'));
+    ul.appendChild(li);
+  });
+  if (!buttons.length) { const li = document.createElement('li'); li.className = 'hint'; li.textContent = 'No buttons.'; ul.appendChild(li); }
+}
+$('blist').onclick = async e => {
+  const x = e.target.closest('button[data-act]'); if (!x) return;
+  const i = +x.closest('li').dataset.i, act = x.dataset.act;
+  if (act === 'edit') { openForm(i); return; }
+  const before = buttons.slice();
+  if (act === 'delete') {
+    if (!confirm('Delete the button "' + buttons[i].name + '"? Past entries stay in the log.')) return;
+    buttons.splice(i, 1);
+  } else if (act === 'up' && i > 0) { [buttons[i - 1], buttons[i]] = [buttons[i], buttons[i - 1]]; }
+  else if (act === 'down' && i < buttons.length - 1) { [buttons[i + 1], buttons[i]] = [buttons[i], buttons[i + 1]]; }
+  else return;
+  closeForm(); renderButtons();
+  try { await saveButtons(); pmsg('Saved'); } catch (err) { buttons = before; renderButtons(); pmsg('Not saved: ' + err.message, true); }
+};
+function renderPicker() {
+  const p = $('picker'); p.textContent = '';
+  PALETTE.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.style.color = inkOn(c);
+    b.dataset.color = c; b.title = c; b.setAttribute('aria-label', 'color ' + c);
+    b.setAttribute('aria-pressed', c === formColor ? 'true' : 'false');
+    p.appendChild(b);
+  });
+}
+$('picker').onclick = e => { const b = e.target.closest('button[data-color]'); if (!b) return; formColor = b.dataset.color; renderPicker(); };
+function updateCount() {
+  const inp = $('bname');
+  if (glen(inp.value) > MAXLEN) inp.value = clip(inp.value, MAXLEN);
+  $('bcount').textContent = glen(inp.value) + ' / ' + MAXLEN;
+}
+$('bname').addEventListener('input', updateCount);
+// belt and braces: stop a 9th character before it goes in (typing or pasting)
+$('bname').addEventListener('beforeinput', e => {
+  if (!e.data || !e.inputType || !e.inputType.startsWith('insert')) return;
+  const inp = e.target, s = inp.selectionStart, t = inp.selectionEnd;
+  if (s === null) return;
+  const next = inp.value.slice(0, s) + e.data + inp.value.slice(t);
+  if (glen(next) > MAXLEN) {
+    e.preventDefault();
+    const keep = MAXLEN - glen(inp.value.slice(0, s)) - glen(inp.value.slice(t));
+    if (keep > 0) { inp.value = inp.value.slice(0, s) + clip(e.data, keep) + inp.value.slice(t); }
+    updateCount();
+  }
+});
+function openForm(i) {
+  formFor = i;
+  $('bform').hidden = false;
+  $('bformTitle').textContent = i < 0 ? 'NEW BUTTON' : 'EDIT BUTTON';
+  $('bname').value = i < 0 ? '' : buttons[i].name;
+  formColor = i < 0 ? PALETTE[7] : buttons[i].color;
+  renderPicker(); updateCount(); $('bname').focus();
+}
+function closeForm() { formFor = -2; $('bform').hidden = true; }
+$('addBtn').onclick = () => openForm(-1);
+$('bcancel').onclick = () => closeForm();
+$('bform').onsubmit = async e => {
+  e.preventDefault();
+  updateCount();
+  const name = $('bname').value.trim();
+  if (!name) { pmsg('Please give the button a name.', true); return; }
+  if (glen(name) > MAXLEN) { pmsg('A button name can be at most 8 characters.', true); return; }
+  const before = buttons.slice();
+  if (formFor < 0) buttons.push({ name, color: formColor });
+  else buttons[formFor] = { name, color: formColor };
+  try {
+    await saveButtons(); closeForm(); renderButtons();
+    pmsg('Saved. Only future entries use this.');
+  } catch (err) { buttons = before; renderButtons(); pmsg('Not saved: ' + err.message, true); }
+};
+
+// ---------- Edit: Log ----------
+// The file is kept as it is: each line keeps its own line break, a byte order
+// mark and a missing final line break, so lines you don't change stay identical.
+let bom = '', lines = [], ends = [], eol = '\n';
+function setFile(text) {
+  bom = text.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const parts = text.slice(bom.length).split(/(\r?\n)/);
+  lines = []; ends = [];
+  for (let i = 0; i < parts.length; i += 2) { lines.push(parts[i]); ends.push(parts[i + 1] || ''); }
+  if (lines.length && lines[lines.length - 1] === '' && ends[ends.length - 1] === '') { lines.pop(); ends.pop(); }
+  eol = ends.filter(Boolean).pop() || '\n';
+}
+function toText() { return bom + lines.map((l, i) => l + ends[i]).join(''); }
+function deleteLines(idx) {
+  const drop = new Set(idx);
+  const open = lines.length && ends[lines.length - 1] === '';
+  const wasLast = lines.length - 1;
+  const nl = [], ne = [];
+  lines.forEach((l, i) => { if (!drop.has(i)) { nl.push(l); ne.push(ends[i]); } });
+  lines = nl; ends = ne;
+  if (lines.length) {
+    for (let i = 0; i < lines.length - 1; i++) if (!ends[i]) ends[i] = eol;
+    ends[lines.length - 1] = (open && drop.has(wasLast) === false && !drop.size) ? '' : ends[lines.length - 1];
+  }
+}
+async function fetchLog() {
+  const r = await getText(URL_TXT);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(await r.arrayBuffer());
+}
+async function loadLog() {
+  try { logText = await fetchLog(); setFile(logText); renderLog(); }
+  catch (e) { pmsg('Could not load the log: ' + e.message, true); }
+}
+// save a changed log; refuse if it changed elsewhere (e.g. a button pressed on another device)
+let logQueue = Promise.resolve();
+function saveLog(change) {
+  logQueue = logQueue.then(async () => {
+    try {
+      const now = await fetchLog();
+      if (now !== logText) { logText = now; setFile(now); selected.clear(); editingLine = -1; renderLog(); pmsg('The log changed elsewhere (perhaps a button was pressed). Reloaded it; please try again.', true); return; }
+      const next = change();
+      const r = await fetch(URL_TXT, { method: 'PUT', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: next });
+      if (r.redirected || !r.ok) throw new Error(r.redirected ? 'please log in' : 'HTTP ' + r.status);
+      logText = await fetchLog(); setFile(logText); renderLog(); pmsg('Saved');
+    } catch (e) { pmsg('Not saved: ' + e.message, true); }
+  });
+  return logQueue;
+}
+function renderLog() {
+  const ul = $('log'); ul.textContent = '';
+  for (let i = lines.length - 1; i >= 0; i--) {       // newest first; the file itself stays oldest first
+    const li = document.createElement('li'); li.dataset.i = i;
+    if (selected.has(i)) li.classList.add('sel');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = selected.has(i);
+    cb.setAttribute('aria-label', 'Select line ' + (i + 1));
+    li.appendChild(cb);
+    if (editingLine === i) {
+      const f = document.createElement('div'); f.className = 'edit';
+      const inp = document.createElement('input'); inp.type = 'text'; inp.value = lines[i]; inp.id = 'lineEdit';
+      for (const [k, v] of [['spellcheck', 'false'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['autocapitalize', 'off']]) inp.setAttribute(k, v);
+      const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'fn dark'; ok.textContent = 'Save'; ok.dataset.act = 'saveLine';
+      const no = document.createElement('button'); no.type = 'button'; no.className = 'fn'; no.textContent = 'Cancel'; no.dataset.act = 'cancelLine';
+      inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); ok.click(); } if (ev.key === 'Escape') no.click(); };
+      f.append(inp, ok, no); li.appendChild(f);
+    } else {
+      const t = document.createElement('span'); t.className = 'lt'; t.textContent = '';
+      for (const part of lines[i].split(/([^\x00-\x7f]+)/)) { if (!part) continue; if (/[^\x00-\x7f]/.test(part)) { const e = document.createElement('span'); e.className = 'emo'; e.style.fontFamily = 'system-ui, sans-serif'; e.textContent = part; t.appendChild(e); } else t.appendChild(document.createTextNode(part)); }
+      li.append(t);
+    }
+    ul.appendChild(li);
+  }
+  $('logEmpty').hidden = lines.length > 0;
+  ul.hidden = lines.length === 0;
+  updateSelButtons();
+  if (editingLine >= 0 && $('lineEdit')) $('lineEdit').focus();
+}
+function updateSelButtons() {
+  const n = selected.size;
+  $('changeBtn').disabled = !(n === 1 && editingLine < 0);
+  $('delBtn').disabled = !(n >= 1 && editingLine < 0);
+  $('selCount').textContent = n ? n + ' selected' : '';
+}
+$('log').onchange = e => {
+  if (e.target.type !== 'checkbox') return;
+  const li = e.target.closest('li'), i = +li.dataset.i;
+  e.target.checked ? selected.add(i) : selected.delete(i);
+  li.classList.toggle('sel', e.target.checked);
+  updateSelButtons();
+};
+$('log').onclick = e => {
+  const act = e.target.dataset && e.target.dataset.act;
+  if (act === 'cancelLine') { editingLine = -1; renderLog(); }
+  if (act === 'saveLine') {
+    const i = editingLine, v = $('lineEdit').value.replace(/[\r\n]/g, ' ');
+    editingLine = -1; selected.clear();
+    saveLog(() => { lines[i] = v; if (i < lines.length - 1 && !ends[i]) ends[i] = eol; return toText(); });
+  }
+};
+$('selAll').onclick = () => { selected = new Set(lines.map((_, i) => i)); renderLog(); };
+$('selNone').onclick = () => { selected.clear(); renderLog(); };
+$('changeBtn').onclick = () => { if (selected.size !== 1) return; editingLine = [...selected][0]; renderLog(); };
+$('delBtn').onclick = () => {
+  if (!selected.size) return;
+  const idx = [...selected]; selected.clear();
+  saveLog(() => {
+    const open = lines.length && ends[lines.length - 1] === '';
+    const lastGone = idx.includes(lines.length - 1);
+    deleteLines(idx);
+    if (lines.length) {
+      for (let i = 0; i < lines.length - 1; i++) if (!ends[i]) ends[i] = eol;
+      ends[lines.length - 1] = (open && !lastGone) ? '' : eol;
+    }
+    return toText();
+  });
+};
+$('exportBtn').onclick = async () => {
+  try {
+    const r = await getText(URL_TXT);
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([blob], { type: 'text/plain;charset=utf-8' }));
+    const d = new Date(), p2 = n => String(n).padStart(2, '0');
+    a.download = 'punchcard ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '.txt';   // local date
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (e) { pmsg('Could not export: ' + e.message, true); }
+};
+$('delFileBtn').onclick = () => { $('confirmDel').hidden = false; };
+$('confirmNo').onclick = () => { $('confirmDel').hidden = true; };
+$('confirmYes').onclick = () => {
+  $('confirmDel').hidden = true; selected.clear(); editingLine = -1;
+  saveLog(() => '');
+};
+
+// ---------- start ----------
+$('logo').src = $('icon').href;
+$('ver').textContent = VERSION; $('verDate').textContent = DATE;
+// pick up buttons changed on another device
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('mainView').hidden) loadButtons(); });
+loadButtons();
+</script>
+</body>
+</html>
