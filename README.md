@@ -2,6 +2,8 @@
 PUNCHCARD 0.2.1 2026-12-26
 urbit punchcard logger
 
+`|install ~rabdef-ticned-mogtus-sanlux %punchcard`
+
 ![PUNCHCARD screenshot](screenshot.png)
 
 A grid of buttons. Press a button and a line is added to your text file, punchcard.txt, on your ship: the date and time, and the name of the button. The button is muted while the line is being saved and returns to its normal color once it is saved.
